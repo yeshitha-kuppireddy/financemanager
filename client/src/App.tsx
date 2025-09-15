@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
 import { Dashboard } from "./pages/dashboard";
 import { Auth } from "./pages/auth";
 import { FinancialRecordsProvider } from "./contexts/financial-record-context";
-import { SignedIn, UserButton } from "@clerk/clerk-react";
+import { SignedIn, UserButton,SignedOut } from "@clerk/clerk-react";
 // import { dark } from "@clerk/themes";
 
 function App() {
@@ -20,9 +20,16 @@ function App() {
           <Route
             path="/"
             element={
+              <>
+              <SignedIn>
               <FinancialRecordsProvider>
                 <Dashboard />
               </FinancialRecordsProvider>
+              </SignedIn>
+              <SignedOut>
+                <Auth /> {/* or <RedirectToSignIn /> if using Clerk UI */}
+              </SignedOut>
+              </>
             }
           />
           <Route path="/auth" element={<Auth />} />

@@ -24,6 +24,7 @@ router.post("/", async (req: Request, res: Response) => {
 
     res.status(200).send(savedRecord);
   } catch (err) {
+    console.error("❌ Error saving record:", err);
     res.status(500).send(err);
   }
 });
